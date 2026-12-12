@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') - SATU-UKM</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
 </head>
 <body>
 <div class="app-shell">
@@ -29,6 +30,7 @@
                         <strong>{{ auth()->user()->name }}</strong>
                         <small>{{ auth()->user()->role_label }}</small>
                     </div>
+                    <a href="{{ route('profile.edit') }}" class="dropdown-link">Profil Saya</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="dropdown-item">Keluar</button>
@@ -44,7 +46,10 @@
     </div>
 </div>
 
+@include('partials.delete-modal')
+
 <script src="{{ asset('js/app.js') }}"></script>
+<script src="{{ asset('js/crud.js') }}"></script>
 @stack('scripts')
 </body>
 </html>

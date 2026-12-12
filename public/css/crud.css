@@ -1,0 +1,111 @@
+/* =====================================================================
+   SATU-UKM - Gaya tambahan untuk modul CRUD, form, modal, dan laporan
+   (dimuat setelah app.css; memakai variabel warna yang sama)
+   ===================================================================== */
+
+/* Tombol tambahan */
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #b93636; }
+.btn-danger-outline { background: transparent; border-color: #f0c0c0; color: var(--danger); }
+.btn-danger-outline:hover { background: #fdecec; }
+.inline-form { display: inline; margin: 0; }
+
+/* Dropdown pengguna */
+.dropdown-link { display: block; padding: 10px 14px; color: var(--text); }
+.dropdown-link:hover { background: var(--bg); text-decoration: none; }
+
+/* Bilah pencarian dan filter */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.filter-bar .form-control { width: auto; min-width: 170px; flex: 1 1 170px; max-width: 280px; }
+.filter-note { margin: 0; padding: 10px 18px 0; font-size: 0.85rem; }
+
+/* Aksi pada baris tabel */
+.table td.actions { white-space: nowrap; display: table-cell; }
+.table td.actions > * { margin-right: 4px; vertical-align: middle; }
+.page-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mini-line { line-height: 1.4; margin-bottom: 2px; }
+
+/* Form */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; margin-top: 0; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.req { color: var(--danger); }
+.field-error { color: var(--danger); font-size: 0.82rem; }
+.checkbox-list, .radio-list { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 4px 0; }
+.radio-list { flex-direction: column; gap: 8px; }
+textarea.form-control { resize: vertical; min-height: 80px; }
+select.form-control { appearance: auto; }
+input[type="file"].form-control { padding: 8px; }
+
+/* Form proses pengajuan anggota */
+.process-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.process-form .form-control { width: auto; min-width: 120px; }
+.process-form input[type="text"] { min-width: 220px; }
+
+/* Pagination */
+.pagination-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 18px; border-top: 1px solid var(--border); }
+.pagination { display: flex; gap: 4px; flex-wrap: wrap; }
+.page { min-width: 34px; padding: 5px 10px; text-align: center; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); font-size: 0.88rem; }
+a.page:hover { background: var(--sky); text-decoration: none; }
+.page.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.page.disabled { color: #aab3c9; background: var(--bg); }
+
+/* Modal konfirmasi hapus */
+.modal { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 20px; background: rgba(24, 33, 79, 0.5); }
+.modal.open { display: flex; }
+.modal-box { width: 100%; max-width: 420px; padding: 24px; background: #fff; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(24, 33, 79, 0.3); }
+.modal-box h3 { font-size: 1.15rem; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+/* Detail data */
+.detail-grid { display: grid; grid-template-columns: minmax(120px, 170px) 1fr; gap: 8px 14px; margin: 0; }
+.detail-grid dt { color: var(--muted); font-size: 0.88rem; }
+.detail-grid dd { margin: 0; }
+
+/* Berkas bukti */
+.file-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.upload-form { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.upload-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.upload-row .form-control { width: auto; flex: 1 1 160px; }
+
+/* Riwayat verifikasi */
+.timeline { position: relative; padding-left: 22px; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 4px; bottom: 4px; width: 2px; background: var(--border); }
+.timeline-item { position: relative; padding-bottom: 20px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot { position: absolute; left: -22px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--border); }
+.timeline-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.note { margin-top: 8px; padding: 10px 12px; background: var(--sky); border-radius: 10px; }
+.note p { margin: 0 0 4px; }
+.note-tools { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; margin-top: 6px; }
+.note-form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; max-width: 520px; }
+details summary { cursor: pointer; color: var(--blue); font-size: 0.85rem; }
+.note-add { margin-top: 8px; }
+
+/* Rekomendasi lomba */
+.rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.rec-card { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; display: flex; flex-direction: column; gap: 4px; }
+.rec-card h4 { margin: 8px 0 0; font-size: 1rem; color: var(--navy); }
+.rec-card p { margin: 0; }
+.rec-actions { display: flex; gap: 8px; align-items: center; margin-top: auto; padding-top: 10px; }
+
+/* Cetak / simpan PDF: sembunyikan menu dan tombol */
+.print-header { display: none; }
+
+@media print {
+    body { background: #fff; font-size: 12px; }
+    .sidebar, .topbar, .sidebar-overlay, .no-print, .toast-area, .modal, .btn, .filter-bar { display: none !important; }
+    .main { margin-left: 0 !important; }
+    .content { padding: 0 !important; }
+    .print-header { display: block; margin-bottom: 14px; }
+    .card { box-shadow: none; break-inside: avoid; border-color: #999; }
+    .badge { border: 1px solid #999; background: #fff !important; color: #000 !important; }
+    a { color: #000; text-decoration: none; }
+}
+
+@media (max-width: 760px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; gap: 2px; }
+    .detail-grid dd { margin-bottom: 8px; }
+    .filter-bar .form-control { max-width: none; }
+}
