@@ -48,12 +48,12 @@ input[type="file"].form-control { padding: 8px; }
 .page { min-width: 34px; padding: 5px 10px; text-align: center; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); font-size: 0.88rem; }
 a.page:hover { background: var(--sky); text-decoration: none; }
 .page.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-.page.disabled { color: #aab3c9; background: var(--bg); }
+.page.disabled { color: #c9b0b2; background: var(--bg); }
 
 /* Modal konfirmasi hapus */
-.modal { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 20px; background: rgba(24, 33, 79, 0.5); }
+.modal { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 20px; background: rgba(110, 15, 20, 0.5); }
 .modal.open { display: flex; }
-.modal-box { width: 100%; max-width: 420px; padding: 24px; background: #fff; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(24, 33, 79, 0.3); }
+.modal-box { width: 100%; max-width: 420px; padding: 24px; background: #fff; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(110, 15, 20, 0.3); }
 .modal-box h3 { font-size: 1.15rem; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
