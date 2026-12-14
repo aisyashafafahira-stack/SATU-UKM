@@ -59,7 +59,7 @@
                 ['ukms.index', 'Daftar UKM', 'ukms.*'],
                 ['applications.index', 'Pengajuan Keanggotaan', 'applications.*'],
                 ['activities.index', 'Kegiatan UKM', 'activities.*'],
-                ['participants.index', 'Kegiatan Saya', 'participants.*'],
+                ['participants.index', 'Partisipasi Kegiatan', 'participants.*'],
             ],
             'Perlombaan' => [
                 ['competitions.index', 'Katalog Lomba', 'competitions.*'],

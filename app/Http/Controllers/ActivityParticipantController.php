@@ -14,7 +14,7 @@ class ActivityParticipantController extends CrudController
 {
     protected string $model = ActivityParticipant::class;
     protected string $routeName = 'participants';
-    protected string $title = 'Peserta Kegiatan';
+    protected string $title = 'Partisipasi Kegiatan';
     protected string $singular = 'peserta kegiatan';
     protected array $viewRoles = ['admin', 'dosen', 'pengurus', 'anggota'];
     protected array $writeRoles = ['admin', 'pengurus', 'anggota'];
