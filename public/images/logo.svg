@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo SATU-UKM">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a5bc7"/>
+      <stop offset="1" stop-color="#18214f"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-opacity="0.95">
+    <circle cx="32" cy="23" r="11"/>
+    <circle cx="24.5" cy="36" r="11"/>
+    <circle cx="39.5" cy="36" r="11"/>
+  </g>
+  <polygon points="32.00,25.30 33.59,29.52 38.09,29.72 34.57,32.53 35.76,36.88 32.00,34.40 28.24,36.88 29.43,32.53 25.91,29.72 30.41,29.52" fill="#f5b82e"/>
+</svg>

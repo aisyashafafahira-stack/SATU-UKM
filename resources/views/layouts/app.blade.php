@@ -7,6 +7,8 @@
     <title>@yield('title', 'Dashboard') - SATU-UKM</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+    <link rel="stylesheet" href="{{ asset('css/brand.css') }}">
 </head>
 <body>
 <div class="app-shell">

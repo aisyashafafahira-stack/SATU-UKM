@@ -11,7 +11,8 @@ use App\Models\Student;
  */
 trait InteractsWithRoles
 {
-    private ?array $managedIdsCache = null;
+    /** Cache per ID pengguna (satu objek controller bisa melayani beberapa pengguna, mis. saat pengujian). */
+    private array $managedIdsCache = [];
 
     protected function hasRole(string $role): bool
     {
@@ -45,11 +46,13 @@ trait InteractsWithRoles
     /** ID UKM yang dikelola user sebagai pengurus. */
     protected function managedUkmIds(): array
     {
-        if ($this->managedIdsCache === null) {
-            $this->managedIdsCache = array_map('intval', auth()->user()->managedUkmIds());
+        $userId = auth()->id();
+
+        if (! isset($this->managedIdsCache[$userId])) {
+            $this->managedIdsCache[$userId] = array_map('intval', auth()->user()->managedUkmIds());
         }
 
-        return $this->managedIdsCache;
+        return $this->managedIdsCache[$userId];
     }
 
     /** ID UKM binaan dosen yang sedang login. */

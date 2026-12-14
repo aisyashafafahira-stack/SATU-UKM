@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Masuk - SATU-UKM</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+    <link rel="stylesheet" href="{{ asset('css/brand.css') }}">
 </head>
 <body class="auth-body">
 <div class="auth-wrap">
     <section class="auth-aside">
         <a href="{{ route('home') }}" class="auth-brand">
-            <span class="brand-mark">S</span>
+            <img src="{{ asset('images/logo.svg') }}" alt="Logo SATU-UKM" class="brand-logo">
             <strong>SATU-UKM</strong>
         </a>
         <h1>Sistem Aktivitas Terpadu Unit Kegiatan Mahasiswa</h1>

@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'SATU-UKM') - Sistem Aktivitas Terpadu UKM</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+    <link rel="stylesheet" href="{{ asset('css/brand.css') }}">
 </head>
 <body class="guest-body">
 <header class="guest-nav">
     <div class="container guest-nav-inner">
         <a href="{{ route('home') }}" class="auth-brand dark">
-            <span class="brand-mark">S</span>
+            <img src="{{ asset('images/logo.svg') }}" alt="Logo SATU-UKM" class="brand-logo">
             <strong>SATU-UKM</strong>
         </a>
         <nav class="guest-links">

@@ -1,0 +1,11 @@
+/* Logo SATU-UKM (public/images/logo.svg). Ganti file SVG-nya untuk mengganti logo. */
+.brand-logo {
+    display: block;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+}
+.auth-brand.dark .brand-logo { box-shadow: none; }
+.auth-brand .brand-logo { width: 36px; height: 36px; }

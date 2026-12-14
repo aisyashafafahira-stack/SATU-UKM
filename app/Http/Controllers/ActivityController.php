@@ -23,7 +23,7 @@ class ActivityController extends CrudController
     protected array $searchable = ['title', 'location', 'ukm.name'];
     protected array $with = ['ukm', 'category'];
 
-    private ?array $joinedIds = null;
+    private array $joinedIds = [];
 
     protected function scope(Builder $query): Builder
     {
@@ -78,14 +78,16 @@ class ActivityController extends CrudController
 
     protected function joinedActivityIds(): array
     {
-        if ($this->joinedIds === null) {
+        $userId = auth()->id();
+
+        if (! isset($this->joinedIds[$userId])) {
             $student = $this->currentStudent();
-            $this->joinedIds = $student
+            $this->joinedIds[$userId] = $student
                 ? ActivityParticipant::where('student_id', $student->id)->pluck('activity_id')->map(fn ($id) => (int) $id)->all()
                 : [];
         }
 
-        return $this->joinedIds;
+        return $this->joinedIds[$userId];
     }
 
     protected function extraActions(Model $record): array

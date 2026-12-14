@@ -82,7 +82,7 @@
 @endphp
 <aside class="sidebar" id="sidebar">
     <a href="{{ route('home') }}" class="sidebar-brand">
-        <span class="brand-mark">S</span>
+        <img src="{{ asset('images/logo.svg') }}" alt="Logo SATU-UKM" class="brand-logo">
         <span class="brand-text">
             <strong>SATU-UKM</strong>
             <small>Sistem Aktivitas Terpadu UKM</small>
