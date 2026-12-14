@@ -1,59 +1,114 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SATU-UKM
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Sistem Aktivitas Terpadu Unit Kegiatan Mahasiswa**
 
-## About Laravel
+Tugas Besar Pemrograman Internet. Sistem ini dipakai **Program Studi** untuk mengumpulkan dan memantau data keaktifan UKM mahasiswa: keanggotaan, jabatan, kegiatan, lomba yang diikuti, dan prestasi. Data yang sudah diverifikasi menjadi **bahan pendukung pendataan SKPI** (bukan pengganti dokumen SKPI resmi).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Manajemen keanggotaan dan profil**: pengajuan keanggotaan, proses oleh pengurus, jabatan, periode, riwayat kepengurusan.
+2. **Katalog dan rekomendasi lomba**: rekomendasi dicocokkan dengan kategori UKM yang diikuti mahasiswa (bukan acak).
+3. **Pencatatan jejak prestasi**: data prestasi dan unggah sertifikat (PDF, JPG, PNG, maksimal 2 MB).
+4. **Validasi bertingkat**: mahasiswa, pengurus UKM, lalu dosen pembimbing. Setiap keputusan tercatat di riwayat, dan catatan wajib untuk revisi atau penolakan.
+5. **Rekapitulasi SKPI**: filter mahasiswa, UKM, periode, dan status verifikasi; unduh CSV (bisa dibuka di Excel); cetak atau simpan PDF dari browser.
+6. **Portal etalase publik**: profil UKM, lomba terbuka, dan sorotan prestasi yang sudah disetujui dan diizinkan tampil.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Peran Pengguna
 
-## Learning Laravel
+| Peran | Keterangan |
+|---|---|
+| Admin Prodi | Mengelola semua data master, akun, penugasan dosen, dan rekap SKPI |
+| Dosen Pembimbing | Memantau dan memvalidasi **hanya UKM binaannya** |
+| Pengurus UKM | Mahasiswa dengan jabatan pengurus; mengelola **hanya UKM-nya** |
+| Anggota UKM | Mahasiswa; mengajukan keanggotaan, mendaftar kegiatan dan lomba, mencatat prestasi |
+| Guest | Pengunjung tanpa login; hanya melihat halaman publik |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Pengurus bukan role terpisah di database. Role `users.role` hanya berisi `admin_prodi`, `dosen`, `mahasiswa`. Seorang mahasiswa menjadi pengurus jika punya keanggotaan aktif dengan jabatan yang bertanda **pengurus** (`positions.is_management`).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi
 
-## Laravel Sponsors
+Laravel (PHP 8.2), MySQL, Laravel Blade, HTML, **CSS murni**, **JavaScript murni** (tanpa Bootstrap dan tanpa library tambahan), Eloquent ORM, migration dan seeder Laravel.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Cara Menjalankan
 
-### Premium Partners
+```bash
+git clone https://github.com/aisyashafafahira-stack/SATU-UKM.git
+cd SATU-UKM
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Buat database kosong bernama `satu_ukm` (utf8mb4), lalu atur `.env`:
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=satu_ukm
+DB_USERNAME=root
+DB_PASSWORD=
+APP_LOCALE=id
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Opsional: di `config/app.php` ubah `'timezone'` menjadi `'Asia/Jakarta'`.
 
-## Code of Conduct
+```bash
+php artisan migrate:fresh --seed
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buka `http://127.0.0.1:8000`.
 
-## Security Vulnerabilities
+## Akun Contoh
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Kata sandi semua akun: `password` (hanya untuk pengembangan).
 
-## License
+| Email | Peran |
+|---|---|
+| `admin@satu-ukm.test` | Admin Prodi |
+| `dosen1@satu-ukm.test` | Dosen pembimbing UKM Penalaran dan Futsal |
+| `dosen2@satu-ukm.test` | Dosen pembimbing UKM Paduan Suara dan Teater |
+| `mahasiswa1@satu-ukm.test` | Ketua UKM Penalaran, anggota Futsal |
+| `mahasiswa2@satu-ukm.test` | Ketua UKM Paduan Suara, anggota Teater |
+| `mahasiswa3@satu-ukm.test` | Ketua UKM Futsal |
+| `mahasiswa4@satu-ukm.test` | Anggota Penalaran dan Paduan Suara |
+| `mahasiswa5@satu-ukm.test` | Anggota Futsal, pengajuan ke Penalaran menunggu |
+| `mahasiswa6@satu-ukm.test` | Ketua Teater, bendahara Paduan Suara |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Pengujian Otomatis
+
+```bash
+php artisan test
+```
+
+Tes memakai SQLite di memori (diatur di `phpunit.xml`), sehingga database MySQL `satu_ukm` tidak tersentuh. Isi tes: login, hak akses per peran dan per UKM, CRUD, alur keanggotaan, rekomendasi lomba, pendaftaran lomba, validasi bertingkat, unggah dokumen, dan laporan.
+
+## Struktur Penting
+
+```
+app/Http/Controllers/CrudController.php   kelas dasar modul CRUD (tambah, lihat, ubah, hapus, pencarian, hak akses)
+app/Http/Controllers/*Controller.php      satu file per modul (kolom, isian, aturan validasi)
+app/Http/Middleware/                      pembatas role dan pengurus
+app/Models/                               model Eloquent beserta relasinya
+database/migrations/                      21 tabel
+database/seeders/                         data contoh
+resources/views/                          template Blade
+public/css/ , public/js/                  CSS dan JavaScript murni
+tests/Feature/                            tes otomatis
+docs/                                     daftar uji manual dan skenario demo
+```
+
+## Aturan Data
+
+- Data yang masih dipakai tabel lain tidak dapat dihapus (foreign key `restrict`).
+- Keanggotaan yang pernah aktif tidak dihapus, hanya dinonaktifkan.
+- Riwayat verifikasi tidak pernah ditimpa atau dihapus. Prestasi hanya dapat ditarik pemiliknya selama belum pernah diperiksa.
+- Pengurus tidak dapat memeriksa prestasi atau pendaftaran dirinya sendiri.
+- Berkas bukti disimpan privat di `storage/app` dan hanya dapat dibuka oleh pihak yang berhak.
+
+## Batasan
+
+- Laporan PDF dibuat lewat fitur cetak browser, tanpa paket tambahan.
+- Unggah logo UKM dan foto profil belum tersedia.
+- Tidak ada notifikasi email.
